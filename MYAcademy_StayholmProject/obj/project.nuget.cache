@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "dgSpecHash": "SoF4Tm5EEWE=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\musta\\.nuget\\packages\\automapper\\13.0.1\\automapper.13.0.1.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\awssdk.core\\3.7.100.14\\awssdk.core.3.7.100.14.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\awssdk.securitytoken\\3.7.100.14\\awssdk.securitytoken.3.7.100.14.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\dnsclient\\1.6.1\\dnsclient.1.6.1.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\mongodb.bson\\3.14.1\\mongodb.bson.3.14.1.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\mongodb.driver\\3.14.1\\mongodb.driver.3.14.1.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\mongodb.driver.core\\2.30.0\\mongodb.driver.core.2.30.0.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\mongodb.libmongocrypt\\1.12.0\\mongodb.libmongocrypt.1.12.0.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\sharpcompress\\0.48.1\\sharpcompress.0.48.1.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\snappier\\1.3.1\\snappier.1.3.1.nupkg.sha512",
+    "C:\\Users\\musta\\.nuget\\packages\\zstdsharp.port\\0.7.3\\zstdsharp.port.0.7.3.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 13.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-6vhm-j9h7-f9gh",
+      "projectPath": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 13.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-gpwp-5797-mjff",
+      "projectPath": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 13.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-rvv3-g6hj-g44x",
+      "projectPath": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
+}
