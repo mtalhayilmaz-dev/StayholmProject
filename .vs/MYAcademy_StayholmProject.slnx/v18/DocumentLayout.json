@@ -3,16 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|c:\\users\\musta\\source\\repos\\myacademy_stayholmproject\\myacademy_stayholmproject\\views\\adminlayout\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|solutionrelative:myacademy_stayholmproject\\views\\adminlayout\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|c:\\users\\musta\\source\\repos\\myacademy_stayholmproject\\myacademy_stayholmproject\\views\\category\\categorylist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|solutionrelative:myacademy_stayholmproject\\views\\category\\categorylist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|c:\\users\\musta\\source\\repos\\myacademy_stayholmproject\\myacademy_stayholmproject\\viewcomponents\\adminlayoutviewcomponents\\_adminlayoutscriptscomponentpartial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|solutionrelative:myacademy_stayholmproject\\viewcomponents\\adminlayoutviewcomponents\\_adminlayoutscriptscomponentpartial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|c:\\users\\musta\\source\\repos\\myacademy_stayholmproject\\myacademy_stayholmproject\\viewcomponents\\categoryviewcomponents\\_categoryliststylecomponentpartial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|solutionrelative:myacademy_stayholmproject\\viewcomponents\\categoryviewcomponents\\_categoryliststylecomponentpartial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|c:\\users\\musta\\source\\repos\\myacademy_stayholmproject\\myacademy_stayholmproject\\views\\shared\\components\\_adminlayoutscriptscomponentpartial\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|solutionrelative:myacademy_stayholmproject\\views\\shared\\components\\_adminlayoutscriptscomponentpartial\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|c:\\users\\musta\\source\\repos\\myacademy_stayholmproject\\myacademy_stayholmproject\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|solutionrelative:myacademy_stayholmproject\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|c:\\users\\musta\\source\\repos\\myacademy_stayholmproject\\myacademy_stayholmproject\\mapping\\generalmapping.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|solutionrelative:myacademy_stayholmproject\\mapping\\generalmapping.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|c:\\users\\musta\\source\\repos\\myacademy_stayholmproject\\myacademy_stayholmproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD5931A7-F68E-EEA2-10DD-076280A2E335}|MYAcademy_StayholmProject\\MYAcademy_StayholmProject.csproj|solutionrelative:myacademy_stayholmproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,32 +30,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Default.cshtml",
-              "DocumentMoniker": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Views\\Shared\\Components\\_AdminLayoutScriptsComponentPartial\\Default.cshtml",
-              "RelativeDocumentMoniker": "MYAcademy_StayholmProject\\Views\\Shared\\Components\\_AdminLayoutScriptsComponentPartial\\Default.cshtml",
-              "ToolTip": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Views\\Shared\\Components\\_AdminLayoutScriptsComponentPartial\\Default.cshtml",
-              "RelativeToolTip": "MYAcademy_StayholmProject\\Views\\Shared\\Components\\_AdminLayoutScriptsComponentPartial\\Default.cshtml",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAwH8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T19:08:49.706Z",
+              "DocumentIndex": 1,
+              "Title": "_CategoryListStyleComponentPartial.cs",
+              "DocumentMoniker": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\ViewComponents\\CategoryViewComponents\\_CategoryListStyleComponentPartial.cs",
+              "RelativeDocumentMoniker": "MYAcademy_StayholmProject\\ViewComponents\\CategoryViewComponents\\_CategoryListStyleComponentPartial.cs",
+              "ToolTip": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\ViewComponents\\CategoryViewComponents\\_CategoryListStyleComponentPartial.cs",
+              "RelativeToolTip": "MYAcademy_StayholmProject\\ViewComponents\\CategoryViewComponents\\_CategoryListStyleComponentPartial.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T19:09:59.65Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "_AdminLayoutScriptsComponentPartial.cs",
-              "DocumentMoniker": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\ViewComponents\\AdminLayoutViewComponents\\_AdminLayoutScriptsComponentPartial.cs",
-              "RelativeDocumentMoniker": "MYAcademy_StayholmProject\\ViewComponents\\AdminLayoutViewComponents\\_AdminLayoutScriptsComponentPartial.cs",
-              "ToolTip": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\ViewComponents\\AdminLayoutViewComponents\\_AdminLayoutScriptsComponentPartial.cs",
-              "RelativeToolTip": "MYAcademy_StayholmProject\\ViewComponents\\AdminLayoutViewComponents\\_AdminLayoutScriptsComponentPartial.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "CategoryList.cshtml",
+              "DocumentMoniker": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Views\\Category\\CategoryList.cshtml",
+              "RelativeDocumentMoniker": "MYAcademy_StayholmProject\\Views\\Category\\CategoryList.cshtml",
+              "ToolTip": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Views\\Category\\CategoryList.cshtml",
+              "RelativeToolTip": "MYAcademy_StayholmProject\\Views\\Category\\CategoryList.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJ0AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-03T18:40:03.192Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CategoryController.cs",
+              "DocumentMoniker": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Controllers\\CategoryController.cs",
+              "RelativeDocumentMoniker": "MYAcademy_StayholmProject\\Controllers\\CategoryController.cs",
+              "ToolTip": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Controllers\\CategoryController.cs",
+              "RelativeToolTip": "MYAcademy_StayholmProject\\Controllers\\CategoryController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T19:07:54.513Z",
+              "WhenOpened": "2026-12-03T17:54:59.625Z",
               "EditorCaption": ""
             },
             {
@@ -60,15 +81,28 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Views\\AdminLayout\\Index.cshtml",
-              "RelativeDocumentMoniker": "MYAcademy_StayholmProject\\Views\\AdminLayout\\Index.cshtml",
-              "ToolTip": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Views\\AdminLayout\\Index.cshtml",
-              "RelativeToolTip": "MYAcademy_StayholmProject\\Views\\AdminLayout\\Index.cshtml",
-              "ViewState": "AgIAAFcAAAAAAAAAAAAAAOUBAABRAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T18:30:10.142Z",
+              "DocumentIndex": 3,
+              "Title": "GeneralMapping.cs",
+              "DocumentMoniker": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Mapping\\GeneralMapping.cs",
+              "RelativeDocumentMoniker": "MYAcademy_StayholmProject\\Mapping\\GeneralMapping.cs",
+              "ToolTip": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Mapping\\GeneralMapping.cs",
+              "RelativeToolTip": "MYAcademy_StayholmProject\\Mapping\\GeneralMapping.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T18:12:43.073Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Program.cs",
+              "RelativeDocumentMoniker": "MYAcademy_StayholmProject\\Program.cs",
+              "ToolTip": "C:\\Users\\musta\\source\\repos\\MYAcademy_StayholmProject\\MYAcademy_StayholmProject\\Program.cs",
+              "RelativeToolTip": "MYAcademy_StayholmProject\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T17:38:01.809Z",
               "EditorCaption": ""
             }
           ]
