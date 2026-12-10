@@ -1,33 +1,53 @@
-﻿using MYAcademy_StayholmProject.Dtos.AppUserDtos;
+﻿using AutoMapper;
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+using MYAcademy_StayholmProject.Dtos.AppUserDtos;
+using MYAcademy_StayholmProject.Entities;
 using MYAcademy_StayholmProject.Services.Abstract;
+using MYAcademy_StayholmProject.Settings;
 
 namespace MYAcademy_StayholmProject.Services.Concrete
 {
     public class AppUserService : IAppUserService
     {
-        public Task CreateAppUserAsync(CreateAppUserDto createAppUserDto)
+        private readonly IMongoCollection<AppUser> _appuserCollection;
+        private readonly IMapper _mapper;
+
+        public AppUserService(IMapper mapper, IOptions<DataBaseSettings> mongoDbSettings)
         {
-            throw new NotImplementedException();
+            var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
+            var mongoDatabase = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
+            _appuserCollection = mongoDatabase.GetCollection<AppUser>(mongoDbSettings.Value.AppUserCollectionName);
+            _mapper = mapper;
         }
 
-        public Task DeleteAppUserAsync(string id)
+        public async Task CreateAppUserAsync(CreateAppUserDto createAppUserDto)
         {
-            throw new NotImplementedException();
+            var value = _mapper.Map<AppUser>(createAppUserDto);
+            await _appuserCollection.InsertOneAsync(value);
         }
 
-        public Task<List<ResultAppUserDto>> GetAllAppusersAsync()
+        public async Task DeleteAppUserAsync(string id)
         {
-            throw new NotImplementedException();
+            await _appuserCollection.DeleteOneAsync(x => x.AppUserId == id);
         }
 
-        public Task<GetByIdAppUserDto> GetByIdAppUserAsync(string id)
+        public async Task<List<ResultAppUserDto>> GetAllAppusersAsync()
         {
-            throw new NotImplementedException();
+            var value = await _appuserCollection.Find(x => true).ToListAsync();
+            return _mapper.Map<List<ResultAppUserDto>>(value);
         }
 
-        public Task UpdateAppUserAsync(UpdateAppUserDto updateAppUserDto)
+        public async Task<GetByIdAppUserDto> GetByIdAppUserAsync(string id)
         {
-            throw new NotImplementedException();
+            var values = await _appuserCollection.Find(x => x.AppUserId == id).FirstOrDefaultAsync();
+            return _mapper.Map<GetByIdAppUserDto>(values);
+        }
+
+        public async Task UpdateAppUserAsync(UpdateAppUserDto updateAppUserDto)
+        {
+            var values = _mapper.Map<AppUser>(updateAppUserDto);
+            await _appuserCollection.FindOneAndReplaceAsync(x => x.AppUserId == updateAppUserDto.AppUserId, values);
         }
     }
 }

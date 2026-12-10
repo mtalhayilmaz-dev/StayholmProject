@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MYAcademy_StayholmProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+19dd26612dc3d77f4dca40e61ebf4e0146e8e1c1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+11c9214ab3256d845633de10ba2442efdaf0ecb8")]
 [assembly: System.Reflection.AssemblyProductAttribute("MYAcademy_StayholmProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MYAcademy_StayholmProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
