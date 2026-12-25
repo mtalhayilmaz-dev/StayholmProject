@@ -1,0 +1,216 @@
+﻿@model IEnumerable<MYAcademy_StayholmProject.Dtos.ReviewDtos.ResultReviewDto>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Yorumlar";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var reviews = Model.ToList();
+    var approved = reviews.Count(review => review.Status == "Onaylandı");
+    var rejected = reviews.Count(review => review.Status == "Reddedildi");
+    var pending = reviews.Count - approved - rejected;
+}
+
+@await Component.InvokeAsync("_CategoryListStyleComponentPartial")
+
+<style>
+    #reviewList [hidden] { display: none !important; }
+    #reviewList .review-text { min-width: 200px; max-width: 56ch; overflow-wrap: anywhere; white-space: pre-line; }
+    #reviewList .review-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    #reviewList .review-actions form { margin: 0; }
+    #reviewList .review-empty { padding: 24px; text-align: center; }
+    @@media (max-width: 720px) {
+        #reviewList .list-toolbar { flex-wrap: wrap; }
+        #reviewList .table-toolbar__search { flex-basis: 100%; }
+    }
+</style>
+
+<main class="admin__main" id="main">
+    <div class="container" id="reviewList">
+        <section class="page-header">
+            <div>
+                <ol class="breadcrumb">
+                    <li><span>Yorum Yönetimi</span></li>
+                    <li><span aria-current="page">Yorumlar</span></li>
+                </ol>
+                <h1 class="page-title">Yorumlar</h1>
+            </div>
+            <div class="page-actions">
+                <a asp-area="Admin" asp-controller="Review" asp-action="ReviewCreate" class="btn btn--primary">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus" /></svg>Yeni Yorum
+                </a>
+            </div>
+        </section>
+
+        <section class="stats" aria-label="Yorum özeti">
+            <article class="stat">
+                <span class="stat__icon stat__icon--blue" aria-hidden="true"><svg class="icon"><use href="#i-layers" /></svg></span>
+                <div><p class="stat__label">Toplam Yorum</p><p class="stat__value">@reviews.Count</p></div>
+            </article>
+            <article class="stat">
+                <span class="stat__icon stat__icon--green" aria-hidden="true"><svg class="icon"><use href="#i-check-circle" /></svg></span>
+                <div><p class="stat__label">Onaylandı</p><p class="stat__value">@approved</p></div>
+            </article>
+            <article class="stat">
+                <span class="stat__icon stat__icon--yellow" aria-hidden="true"><svg class="icon"><use href="#i-help" /></svg></span>
+                <div><p class="stat__label">Onay Bekliyor</p><p class="stat__value">@pending</p></div>
+            </article>
+            <article class="stat">
+                <span class="stat__icon stat__icon--gray" aria-hidden="true"><svg class="icon"><use href="#i-x" /></svg></span>
+                <div><p class="stat__label">Reddedildi</p><p class="stat__value">@rejected</p></div>
+            </article>
+        </section>
+
+        <section class="card" aria-labelledby="reviewListTitle">
+            <div class="card__header"><h2 class="card__title" id="reviewListTitle">Yorum Listesi</h2></div>
+
+            @if (reviews.Count == 0)
+            {
+                <div class="empty-state">
+                    <p>Henüz yorum yok.</p>
+                    <a asp-area="Admin" asp-controller="Review" asp-action="ReviewCreate" class="btn btn--primary">İlk Yorumu Ekle</a>
+                </div>
+            }
+            else
+            {
+                <div class="list-toolbar" role="search">
+                    <div class="table-toolbar__search">
+                        <label for="reviewSearch" class="sr-only">Yorumlarda ara</label>
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-search" /></svg>
+                        <input type="search" class="input" id="reviewSearch" placeholder="Yorum metninde ara" autocomplete="off" />
+                    </div>
+
+                    <div class="segmented" role="radiogroup" aria-label="Yorum durumu">
+                        <label><input type="radio" name="reviewStatusFilter" value="all" checked /><span>Tümü</span></label>
+                        <label><input type="radio" name="reviewStatusFilter" value="approved" /><span>Onaylandı</span></label>
+                        <label><input type="radio" name="reviewStatusFilter" value="pending" /><span>Bekliyor</span></label>
+                        <label><input type="radio" name="reviewStatusFilter" value="rejected" /><span>Reddedildi</span></label>
+                    </div>
+                </div>
+
+                <p class="list-meta" id="reviewVisibleCount" aria-live="polite">@reviews.Count yorum gösteriliyor</p>
+
+                <div class="table-wrap" id="reviewTable">
+                    <table class="table cat-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Yorum</th>
+                                <th scope="col">Puan</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col" class="text-right">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var review in reviews)
+                            {
+                                var isApproved = review.Status == "Onaylandı";
+                                var isRejected = review.Status == "Reddedildi";
+                                var status = isApproved ? "approved" : isRejected ? "rejected" : "pending";
+                                var statusLabel = isApproved ? "Onaylandı" : isRejected ? "Reddedildi" : "Onay Bekliyor";
+
+                                <tr data-review-status="@status">
+                                    <td class="review-text">@review.Comment</td>
+                                    <td>@review.Rating / 5</td>
+                                    <td>
+                                        <span class="badge badge--dot @(isApproved ? "badge--success" : "badge--neutral")">
+                                            @statusLabel
+                                        </span>
+                                    </td>
+                                    <td class="text-right">
+                                        <div class="review-actions">
+                                            @if (!isApproved)
+                                            {
+                                                <form asp-area="Admin" asp-controller="Review" asp-action="ReviewOk" method="post">
+                                                    <input type="hidden" name="id" value="@review.ReviewId" />
+                                                    <button type="submit" class="btn btn--primary btn--sm">Onayla</button>
+                                                </form>
+                                            }
+                                            @if (!isRejected)
+                                            {
+                                                <form asp-area="Admin" asp-controller="Review" asp-action="ReviewRed" method="post">
+                                                    <input type="hidden" name="id" value="@review.ReviewId" />
+                                                    <button type="submit" class="btn btn--secondary btn--sm">Reddet</button>
+                                                </form>
+                                            }
+                                            <button type="button" class="action-btn action-btn--danger" data-review-delete="@review.ReviewId"
+                                                    title="Sil" aria-label="Yorumu sil">
+                                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash" /></svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="reviewNoResults" class="review-empty" hidden>Aramana uygun yorum bulunamadı.</p>
+
+                <dialog class="modal modal--sm" id="reviewDeleteDialog" aria-labelledby="reviewDeleteTitle">
+                    <form asp-area="Admin" asp-controller="Review" asp-action="ReviewDelete" method="post" class="modal__form">
+                        <input type="hidden" name="id" id="reviewDeleteId" />
+                        <div class="modal__header">
+                            <h2 class="modal__title" id="reviewDeleteTitle">Yorumu sil</h2>
+                        </div>
+                        <div class="modal__body"><p>Bu yorum kalıcı olarak silinecek.</p></div>
+                        <div class="modal__footer">
+                            <button type="button" class="btn btn--secondary" id="reviewCancelDelete" autofocus>Vazgeç</button>
+                            <button type="submit" class="btn btn--danger">Yorumu Sil</button>
+                        </div>
+                    </form>
+                </dialog>
+            }
+        </section>
+    </div>
+</main>
+
+<script>
+    (() => {
+        const page = document.getElementById("reviewList");
+        const search = page.querySelector("#reviewSearch");
+        if (!search) return;
+
+        const table = page.querySelector("#reviewTable");
+        const count = page.querySelector("#reviewVisibleCount");
+        const noResults = page.querySelector("#reviewNoResults");
+        const normalize = text => text.trim().toLocaleLowerCase("tr");
+        const rows = [...table.querySelectorAll("[data-review-status]")].map(row => ({
+            row,
+            comment: normalize(row.querySelector(".review-text").textContent)
+        }));
+
+        function filterReviews() {
+            const query = normalize(search.value);
+            const status = page.querySelector('input[name="reviewStatusFilter"]:checked').value;
+            let visible = 0;
+
+            for (const { row, comment } of rows) {
+                const matchesStatus = status === "all" || row.dataset.reviewStatus === status;
+                row.hidden = !(matchesStatus && comment.includes(query));
+                if (!row.hidden) visible++;
+            }
+
+            count.textContent = visible + " yorum gösteriliyor";
+            table.hidden = visible === 0;
+            noResults.hidden = visible !== 0;
+        }
+
+        search.addEventListener("input", filterReviews);
+        for (const filter of page.querySelectorAll('input[name="reviewStatusFilter"]')) {
+            filter.addEventListener("change", filterReviews);
+        }
+
+        const dialog = page.querySelector("#reviewDeleteDialog");
+        const deleteId = page.querySelector("#reviewDeleteId");
+        table.addEventListener("click", event => {
+            const button = event.target.closest("[data-review-delete]");
+            if (!button?.dataset.reviewDelete) return;
+
+            deleteId.value = button.dataset.reviewDelete;
+            dialog.showModal();
+        });
+
+        page.querySelector("#reviewCancelDelete").addEventListener("click", () => dialog.close());
+        filterReviews();
+    })();
+</script>

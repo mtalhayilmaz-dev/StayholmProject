@@ -1,0 +1,250 @@
+﻿@model IEnumerable<MYAcademy_StayholmProject.Dtos.AppUserDtos.ResultAppUserDto>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Kullanıcılar";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var users = Model.ToList();
+    var activeCount = users.Count(user => user.IsActive);
+    var passiveCount = users.Count - activeCount;
+    var activeRate = users.Count == 0 ? 0 : (int)Math.Round(activeCount * 100d / users.Count);
+}
+
+@await Component.InvokeAsync("_CategoryListStyleComponentPartial")
+
+<style>
+    #appUserList [hidden] { display: none !important; }
+    #appUserList .user-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; }
+    #appUserList .user-actions form { margin: 0; }
+    #appUserList .user-email { overflow-wrap: anywhere; }
+    #appUserList .user-sort { width: auto; min-width: 160px; }
+    #appUserList .user-empty { padding: 24px; text-align: center; }
+    #appUserList .user-empty .btn { margin-top: 10px; }
+    @@media (max-width: 720px) {
+        #appUserList .list-toolbar { flex-wrap: wrap; }
+        #appUserList .table-toolbar__search { flex-basis: 100%; }
+    }
+</style>
+
+<main class="admin__main" id="main">
+    <div class="container" id="appUserList">
+        <section class="page-header">
+            <div>
+                <ol class="breadcrumb">
+                    <li><span>Kullanıcı Yönetimi</span></li>
+                    <li><span aria-current="page">Kullanıcılar</span></li>
+                </ol>
+                <h1 class="page-title">Kullanıcılar <span class="count-pill">@users.Count</span></h1>
+            </div>
+            <div class="page-actions">
+                <a asp-area="Admin" asp-controller="AppUser" asp-action="AppUserCreate" class="btn btn--primary">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus" /></svg>Yeni Kullanıcı
+                </a>
+            </div>
+        </section>
+
+        <section class="stats" aria-label="Kullanıcı özeti">
+            <article class="stat">
+                <span class="stat__icon stat__icon--blue" aria-hidden="true"><svg class="icon"><use href="#i-layers" /></svg></span>
+                <div><p class="stat__label">Toplam Kullanıcı</p><p class="stat__value">@users.Count</p></div>
+            </article>
+            <article class="stat">
+                <span class="stat__icon stat__icon--green" aria-hidden="true"><svg class="icon"><use href="#i-check-circle" /></svg></span>
+                <div><p class="stat__label">Aktif Kullanıcı</p><p class="stat__value">@activeCount</p></div>
+            </article>
+            <article class="stat">
+                <span class="stat__icon stat__icon--gray" aria-hidden="true"><svg class="icon"><use href="#i-x" /></svg></span>
+                <div><p class="stat__label">Pasif Kullanıcı</p><p class="stat__value">@passiveCount</p></div>
+            </article>
+            <article class="stat">
+                <span class="stat__icon stat__icon--yellow" aria-hidden="true"><svg class="icon"><use href="#i-chart" /></svg></span>
+                <div>
+                    <p class="stat__label">Aktiflik Oranı</p>
+                    <p class="stat__value">%@activeRate</p>
+                    <div class="stat__bar" aria-hidden="true"><span style="width:@(activeRate)%"></span></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="card" aria-labelledby="userListTitle">
+            <div class="card__header">
+                <h2 class="card__title" id="userListTitle">Kullanıcı Listesi</h2>
+            </div>
+
+            @if (users.Count == 0)
+            {
+                <div class="empty-state user-empty">
+                    <p>Henüz kayıtlı kullanıcı yok.</p>
+                    <a asp-area="Admin" asp-controller="AppUser" asp-action="AppUserCreate" class="btn btn--primary">İlk Kullanıcıyı Ekle</a>
+                </div>
+            }
+            else
+            {
+                <div class="list-toolbar" role="search">
+                    <div class="table-toolbar__search">
+                        <label for="appUserSearch" class="sr-only">Kullanıcılarda ara</label>
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-search" /></svg>
+                        <input type="search" class="input" id="appUserSearch" placeholder="Ad, soyad veya e-posta ara" autocomplete="off" />
+                    </div>
+                    <div class="segmented" role="radiogroup" aria-label="Durum filtresi">
+                        <label><input type="radio" name="userStatusFilter" value="all" checked /><span>Tümü <b>@users.Count</b></span></label>
+                        <label><input type="radio" name="userStatusFilter" value="active" /><span>Aktif <b>@activeCount</b></span></label>
+                        <label><input type="radio" name="userStatusFilter" value="passive" /><span>Pasif <b>@passiveCount</b></span></label>
+                    </div>
+                    <label for="appUserSort" class="sr-only">Kullanıcıları sırala</label>
+                    <select class="select user-sort" id="appUserSort">
+                        <option value="default">Varsayılan sıra</option>
+                        <option value="asc">Ad soyad (A–Z)</option>
+                        <option value="desc">Ad soyad (Z–A)</option>
+                    </select>
+                </div>
+
+                <p class="list-meta" id="appUserCount" aria-live="polite">@users.Count kullanıcı gösteriliyor</p>
+
+                <div class="table-wrap" id="appUserTable">
+                    <table class="table cat-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Ad Soyad</th>
+                                <th scope="col">E-posta</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col" class="text-right">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appUserRows">
+                            @foreach (var user in users)
+                            {
+                                var fullName = $"{user.Name} {user.Surname}".Trim();
+                                var statusAction = user.IsActive ? "AppUserPasive" : "AppUserActive";
+                                var statusButton = user.IsActive ? "Pasif Yap" : "Aktif Yap";
+
+                                <tr data-user-row data-name="@fullName" data-email="@user.Email"
+                                    data-status="@(user.IsActive ? "active" : "passive")">
+                                    <td><span class="category__name">@fullName</span></td>
+                                    <td class="user-email">@user.Email</td>
+                                    <td>
+                                        <span class="badge badge--dot @(user.IsActive ? "badge--success" : "badge--neutral")">
+                                            @(user.IsActive ? "Aktif" : "Pasif")
+                                        </span>
+                                    </td>
+                                    <td class="text-right">
+                                        <div class="user-actions">
+                                            <form asp-area="Admin" asp-controller="AppUser" asp-action="@statusAction" method="post">
+                                                <input type="hidden" name="id" value="@user.AppUserId" />
+                                                <button type="submit" class="btn btn--secondary btn--sm">@statusButton</button>
+                                            </form>
+                                            <a asp-area="Admin" asp-controller="AppUser" asp-action="AppUserUpdate"
+                                               asp-route-id="@user.AppUserId" class="action-btn" aria-label="@fullName düzenle" title="Düzenle">
+                                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-edit" /></svg>
+                                            </a>
+                                            <button type="button" class="action-btn action-btn--danger" data-user-delete
+                                                    data-id="@user.AppUserId" aria-label="@fullName sil" title="Sil">
+                                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash" /></svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <p id="appUserEmpty" class="user-empty" hidden>Aramana uygun kullanıcı bulunamadı.</p>
+
+                <dialog class="modal modal--sm" id="appUserDeleteDialog" aria-labelledby="appUserDeleteTitle">
+                    <form asp-area="Admin" asp-controller="AppUser" asp-action="AppUserDelete" method="post" class="modal__form">
+                        <input type="hidden" name="id" id="appUserDeleteId" />
+                        <div class="modal__header">
+                            <div>
+                                <h2 class="modal__title" id="appUserDeleteTitle">Kullanıcıyı sil</h2>
+                                <p class="modal__subtitle">Bu işlem geri alınamaz.</p>
+                            </div>
+                        </div>
+                        <div class="modal__body">
+                            <p><strong id="appUserDeleteName"></strong> adlı kullanıcıyı silmek istiyor musun?</p>
+                        </div>
+                        <div class="modal__footer">
+                            <button type="button" class="btn btn--secondary" id="appUserCancelDelete" autofocus>Vazgeç</button>
+                            <button type="submit" class="btn btn--danger" id="appUserConfirmDelete">Kullanıcıyı Sil</button>
+                        </div>
+                    </form>
+                </dialog>
+            }
+        </section>
+    </div>
+</main>
+
+<script>
+    (() => {
+        const page = document.getElementById("appUserList");
+        const search = page.querySelector("#appUserSearch");
+        if (!search) return;
+
+        const table = page.querySelector("#appUserTable");
+        const tbody = page.querySelector("#appUserRows");
+        const sort = page.querySelector("#appUserSort");
+        const count = page.querySelector("#appUserCount");
+        const empty = page.querySelector("#appUserEmpty");
+        const rows = [...tbody.querySelectorAll("[data-user-row]")];
+        const collator = new Intl.Collator("tr", { sensitivity: "base" });
+
+        function refreshList() {
+            const text = search.value.trim();
+            const query = text.toLocaleLowerCase("tr");
+            const emailQuery = text.toLowerCase();
+            const status = page.querySelector('input[name="userStatusFilter"]:checked').value;
+            let visible = 0;
+
+            for (const row of rows) {
+                const name = row.dataset.name.toLocaleLowerCase("tr");
+                const email = (row.dataset.email || "").toLowerCase();
+                const matchesStatus = status === "all" || row.dataset.status === status;
+                const matchesQuery = name.includes(query) || email.includes(emailQuery);
+                row.hidden = !(matchesStatus && matchesQuery);
+                if (!row.hidden) visible++;
+            }
+
+            count.textContent = visible + " kullanıcı gösteriliyor";
+            table.hidden = visible === 0;
+            empty.hidden = visible !== 0;
+        }
+
+        search.addEventListener("input", refreshList);
+        for (const filter of page.querySelectorAll('input[name="userStatusFilter"]')) {
+            filter.addEventListener("change", refreshList);
+        }
+
+        sort.addEventListener("change", () => {
+            const ordered = [...rows];
+            if (sort.value !== "default") {
+                const direction = sort.value === "asc" ? 1 : -1;
+                ordered.sort((a, b) => direction * collator.compare(a.dataset.name, b.dataset.name));
+            }
+            tbody.append(...ordered);
+        });
+
+        const dialog = page.querySelector("#appUserDeleteDialog");
+        const deleteId = page.querySelector("#appUserDeleteId");
+        const deleteName = page.querySelector("#appUserDeleteName");
+        const confirm = page.querySelector("#appUserConfirmDelete");
+
+        tbody.addEventListener("click", event => {
+            const button = event.target.closest("[data-user-delete]");
+            if (!button || !button.dataset.id) return;
+
+            deleteId.value = button.dataset.id;
+            deleteName.textContent = button.closest("[data-user-row]").dataset.name;
+            confirm.disabled = false;
+            dialog.showModal();
+        });
+
+        page.querySelector("#appUserCancelDelete").addEventListener("click", () => dialog.close());
+        dialog.querySelector("form").addEventListener("submit", event => {
+            if (!deleteId.value) {
+                event.preventDefault();
+                return;
+            }
+            confirm.disabled = true;
+        });
+    })();
+</script>

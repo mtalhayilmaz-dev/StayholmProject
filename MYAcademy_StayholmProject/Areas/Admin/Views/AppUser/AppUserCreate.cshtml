@@ -1,0 +1,92 @@
+﻿@model MYAcademy_StayholmProject.Dtos.AppUserDtos.CreateAppUserDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Yeni Kullanıcı";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    #appUserCreate .user-create-card { width: min(100%, 760px); }
+    #appUserCreate .user-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 22px; }
+    #appUserCreate .user-field-full { grid-column: 1 / -1; }
+    #appUserCreate .user-label { display: block; margin-bottom: 6px; font-weight: 650; }
+    #appUserCreate .input { width: 100%; }
+    #appUserCreate .user-status { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid var(--c-border, #dce5ef); border-radius: 10px; background: #f6f8fc; cursor: pointer; }
+    #appUserCreate .user-status input { margin-top: 4px; accent-color: #075ca8; }
+    #appUserCreate .user-help { display: block; margin-top: 3px; color: #526781; }
+    #appUserCreate .user-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    #appUserCreate .validation-summary-valid { display: none; }
+    #appUserCreate .validation-summary-errors { padding: 12px 22px 0; }
+    #appUserCreate :is(.field-validation-error, .validation-summary-errors) { color: #a4262f; }
+
+    @@media (max-width: 600px) {
+        #appUserCreate .user-fields { grid-template-columns: 1fr; padding: 16px; }
+    }
+</style>
+
+<main class="admin__main" id="main">
+    <div class="container" id="appUserCreate">
+        <section class="page-header">
+            <div>
+                <ol class="breadcrumb">
+                    <li><a asp-area="Admin" asp-controller="AppUser" asp-action="AppUserList">Kullanıcılar</a></li>
+                    <li><span aria-current="page">Yeni Kullanıcı</span></li>
+                </ol>
+                <h1 class="page-title">Yeni Kullanıcı</h1>
+            </div>
+            <div class="page-actions">
+                <a asp-area="Admin" asp-controller="AppUser" asp-action="AppUserList" class="btn btn--secondary">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left" /></svg>Listeye Dön
+                </a>
+            </div>
+        </section>
+
+        <form asp-area="Admin" asp-controller="AppUser" asp-action="AppUserCreate" method="post"
+              class="card user-create-card" aria-labelledby="userCreateTitle">
+            <div class="card__header">
+                <h2 class="card__title" id="userCreateTitle">Kullanıcı Bilgileri</h2>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+            <div class="user-fields">
+                <div>
+                    <label asp-for="Name" class="user-label">Ad</label>
+                    <input asp-for="Name" class="input" autocomplete="given-name" required />
+                    <span asp-validation-for="Name"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Surname" class="user-label">Soyad</label>
+                    <input asp-for="Surname" class="input" autocomplete="family-name" required />
+                    <span asp-validation-for="Surname"></span>
+                </div>
+
+                <div class="user-field-full">
+                    <label asp-for="Email" class="user-label">E-posta</label>
+                    <input asp-for="Email" class="input" type="email" autocomplete="email" required />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="user-field-full">
+                    <label class="user-status">
+                        <input asp-for="IsActive" />
+                        <span>
+                            <strong>Kullanıcı aktif</strong>
+                            <small class="user-help">İşaret kaldırılırsa kullanıcı pasif olarak kaydedilir.</small>
+                        </span>
+                    </label>
+                    <span asp-validation-for="IsActive"></span>
+                </div>
+            </div>
+
+            <div class="card__footer user-actions">
+                <a asp-area="Admin" asp-controller="AppUser" asp-action="AppUserList" class="btn btn--secondary">Vazgeç</a>
+                <button type="submit" class="btn btn--primary">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-check" /></svg>Kullanıcıyı Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</main>

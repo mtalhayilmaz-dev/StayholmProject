@@ -1,0 +1,239 @@
+﻿@model MYAcademy_StayholmProject.Dtos.HouseDtos.CreateHouseDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject MYAcademy_StayholmProject.Services.Abstract.ICategoryService CategoryService
+
+@{
+    ViewData["Title"] = "Yeni İlan";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var categories = await CategoryService.GetAllCategoriesAsync();
+    var categoryOptions = categories
+        .Where(category => category.IsActive || category.CategoryID == Model?.CategoryId)
+        .OrderBy(category => category.CategoryName)
+        .Select(category => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+        {
+            Value = category.CategoryID,
+            Text = category.CategoryName + (category.IsActive ? "" : " (Pasif)")
+        })
+        .ToList();
+
+    var amenities = Model?.Amenities ?? new List<string>();
+    var images = Model?.ImageUrls ?? new List<string>();
+}
+
+<style>
+    .house-editor {
+        --house-border: #dce5ef;
+        --house-muted: #536a83;
+        --house-blue: #075ca8;
+    }
+
+    .house-editor .editor-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr); gap: 20px; align-items: start; }
+    .house-editor .editor-card { margin-bottom: 16px; background: #fff; border: 1px solid var(--house-border); border-radius: 14px; overflow: hidden; }
+    .house-editor .editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 20px; }
+    .house-editor .editor-full { grid-column: 1 / -1; }
+    .house-editor .editor-field label { display: block; margin-bottom: 6px; font-weight: 650; }
+    .house-editor .editor-input { width: 100%; min-height: 42px; box-sizing: border-box; border: 1px solid var(--house-border); border-radius: 8px; padding: 9px 11px; background: #fff; color: inherit; font: inherit; }
+    .house-editor textarea.editor-input { min-height: 110px; resize: vertical; }
+    .house-editor :is(input, select, textarea, a, button):focus-visible { outline: 2px solid var(--house-blue); outline-offset: 2px; }
+    .house-editor .editor-note { color: var(--house-muted); font-size: .85rem; display: block; margin-top: 6px; }
+    .house-editor .field-validation-error, .house-editor .validation-summary-errors { color: #a42532; }
+    .house-editor .validation-summary-valid { display: none; }
+    .house-editor .validation-summary-errors { padding: 10px 20px; margin-bottom: 16px; border: 1px solid #efd4d9; border-radius: 9px; background: #fff3f5; }
+    .house-editor .editor-switches { display: grid; gap: 12px; padding: 20px; }
+    .house-editor .editor-switches label { display: flex; align-items: center; gap: 8px; }
+    .house-editor .editor-switches input { accent-color: var(--house-blue); }
+    .house-editor .editor-list-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .house-editor .editor-list-row .editor-input { flex: 1; min-width: 0; }
+    .house-editor .editor-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--house-border); }
+
+    @@media (max-width: 800px) {
+        .house-editor .editor-grid, .house-editor .editor-fields { grid-template-columns: minmax(0, 1fr); }
+    }
+</style>
+
+<main class="admin__main house-editor" id="main">
+    <div class="container">
+        <section class="page-header">
+            <div>
+                <ol class="breadcrumb">
+                    <li><a asp-area="Admin" asp-controller="House" asp-action="HouseList">İlanlar</a></li>
+                    <li><span aria-current="page">Yeni İlan</span></li>
+                </ol>
+                <h1 class="page-title">Yeni İlan</h1>
+                <p class="page-subtitle">Konaklama bilgilerini gir ve ilanı hangi kategoride yayınlayacağını seç.</p>
+            </div>
+            <div class="page-actions">
+                <a asp-area="Admin" asp-controller="House" asp-action="HouseList" class="btn btn--secondary">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left" /></svg>Listeye Dön
+                </a>
+            </div>
+        </section>
+
+        <form asp-area="Admin" asp-controller="House" asp-action="HouseCreate" method="post" id="houseEditorForm">
+            
+            <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+            <div class="editor-grid">
+                <div>
+                    <section class="card editor-card">
+                        <header class="card__header"><h2 class="card__title">İlan Bilgileri</h2></header>
+                        <div class="editor-fields">
+                            <div class="editor-field editor-full">
+                                <label asp-for="Title">İlan başlığı</label>
+                                <input asp-for="Title" class="editor-input" placeholder="Örn. Göl kenarında ahşap ev" required />
+                                <span asp-validation-for="Title"></span>
+                            </div>
+                            <div class="editor-field editor-full">
+                                <label asp-for="Description">Açıklama</label>
+                                <textarea asp-for="Description" class="editor-input" rows="4" required></textarea>
+                                <span asp-validation-for="Description"></span>
+                            </div>
+                            <div class="editor-field">
+                                <label asp-for="City">Şehir</label>
+                                <input asp-for="City" class="editor-input" required />
+                                <span asp-validation-for="City"></span>
+                            </div>
+                            <div class="editor-field">
+                                <label asp-for="District">İlçe / Bölge</label>
+                                <input asp-for="District" class="editor-input" required />
+                                <span asp-validation-for="District"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card editor-card">
+                        <header class="card__header"><h2 class="card__title">Fiyat ve Kapasite</h2></header>
+                        <div class="editor-fields">
+                            <div class="editor-field">
+                                <label asp-for="PricePerNight">Gecelik fiyat</label>
+                                <input asp-for="PricePerNight" class="editor-input" inputmode="decimal" required />
+                                <span asp-validation-for="PricePerNight"></span>
+                            </div>
+                            <div class="editor-field">
+                                <label asp-for="GuestCapacity">Misafir kapasitesi</label>
+                                <input asp-for="GuestCapacity" class="editor-input" type="number" min="1" required />
+                                <span asp-validation-for="GuestCapacity"></span>
+                            </div>
+                            <div class="editor-field">
+                                <label asp-for="BedroomCount">Yatak odası</label>
+                                <input asp-for="BedroomCount" class="editor-input" type="number" min="0" required />
+                                <span asp-validation-for="BedroomCount"></span>
+                            </div>
+                            <div class="editor-field">
+                                <label asp-for="BathroomCount">Banyo</label>
+                                <input asp-for="BathroomCount" class="editor-input" type="number" min="0" required />
+                                <span asp-validation-for="BathroomCount"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card editor-card">
+                        <header class="card__header"><h2 class="card__title">Olanaklar ve Fotoğraflar</h2></header>
+                        <div class="editor-fields">
+                            <div class="editor-field editor-full" data-house-field-list>
+                                <p><strong>Olanaklar</strong></p>
+                                <div data-list-rows>
+                                    @foreach (var amenity in amenities)
+                                    {
+                                        <div class="editor-list-row">
+                                            <input class="editor-input" name="Amenities" value="@amenity" aria-label="Olanak" />
+                                            <button class="btn btn--secondary" type="button" data-remove-row>Kaldır</button>
+                                        </div>
+                                    }
+                                </div>
+                                <template>
+                                    <div class="editor-list-row">
+                                        <input class="editor-input" name="Amenities" placeholder="Örn. Wi-Fi" aria-label="Olanak" />
+                                        <button class="btn btn--secondary" type="button" data-remove-row>Kaldır</button>
+                                    </div>
+                                </template>
+                                <button class="btn btn--secondary" type="button" data-add-row>Olanak Ekle</button>
+                                <span asp-validation-for="Amenities"></span>
+                            </div>
+
+                            <div class="editor-field editor-full" data-house-field-list>
+                                <p><strong>Fotoğraf adresleri</strong></p>
+                                <div data-list-rows>
+                                    @foreach (var image in images)
+                                    {
+                                        <div class="editor-list-row">
+                                            <input class="editor-input" name="ImageUrls" value="@image" aria-label="Fotoğraf adresi" />
+                                            <button class="btn btn--secondary" type="button" data-remove-row>Kaldır</button>
+                                        </div>
+                                    }
+                                </div>
+                                <template>
+                                    <div class="editor-list-row">
+                                        <input class="editor-input" name="ImageUrls" placeholder="Örn. /images/ilan.jpg" aria-label="Fotoğraf adresi" />
+                                        <button class="btn btn--secondary" type="button" data-remove-row>Kaldır</button>
+                                    </div>
+                                </template>
+                                <button class="btn btn--secondary" type="button" data-add-row>Fotoğraf Adresi Ekle</button>
+                                <span asp-validation-for="ImageUrls"></span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <aside>
+                    <section class="card editor-card">
+                        <header class="card__header"><h2 class="card__title">Kategori ve Yayın</h2></header>
+                        <div class="editor-switches">
+                            <div class="editor-field">
+                                <label asp-for="CategoryId">Kategori</label>
+                                <select asp-for="CategoryId" asp-items="categoryOptions" class="editor-input" required>
+                                    <option value="">Kategori seçin</option>
+                                </select>
+                                <span asp-validation-for="CategoryId"></span>
+                                @if (categoryOptions.Count == 0)
+                                {
+                                    <small class="editor-note">Önce Admin panelinden aktif bir kategori ekle.</small>
+                                }
+                            </div>
+                            <label><input asp-for="IsActive" /> İlan aktif</label>
+                            <label><input asp-for="IsFeatured" /> Öne çıkar</label>
+                        </div>
+                        <div class="editor-actions">
+                            <a asp-area="Admin" asp-controller="House" asp-action="HouseList" class="btn btn--secondary">Vazgeç</a>
+                            <button type="submit" class="btn btn--primary">İlanı Kaydet</button>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    (() => {
+        const form = document.getElementById("houseEditorForm");
+
+        for (const group of form.querySelectorAll("[data-house-field-list]")) {
+            const rows = group.querySelector("[data-list-rows]");
+            const template = group.querySelector("template");
+            const add = group.querySelector("[data-add-row]");
+
+            add.addEventListener("click", () => {
+                const row = template.content.cloneNode(true);
+                const input = row.querySelector("input");
+                rows.append(row);
+                input.focus();
+            });
+
+            rows.addEventListener("click", event => {
+                const button = event.target.closest("[data-remove-row]");
+                if (!button) return;
+
+                button.closest(".editor-list-row").remove();
+                add.focus();
+            });
+        }
+
+        form.addEventListener("submit", () => {
+            for (const input of form.querySelectorAll("[data-list-rows] input")) {
+                if (!input.value.trim()) input.disabled = true;
+            }
+        });
+    })();
+</script>

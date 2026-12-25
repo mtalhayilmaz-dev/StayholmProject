@@ -1,0 +1,261 @@
+﻿@model IEnumerable<MYAcademy_StayholmProject.Dtos.HouseDtos.ResultHouseDto>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "İlanlar";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    var houses = Model?.ToList() ?? new List<MYAcademy_StayholmProject.Dtos.HouseDtos.ResultHouseDto>();
+}
+
+@await Component.InvokeAsync("_CategoryListStyleComponentPartial")
+
+<style>
+    #houseList [hidden] { display: none !important; }
+    #houseList .house-record-id { overflow-wrap: anywhere; font-size: .8rem; }
+    #houseList .house-sort { width: auto; min-width: 155px; }
+    #houseList .house-empty { padding: 28px; text-align: center; }
+    #houseList .house-empty .btn { margin-top: 10px; }
+    #houseList .cat-card__foot { gap: 12px; }
+    #houseList .cat-card__foot .row-actions { flex-shrink: 0; }
+
+    @@media (max-width: 640px) {
+        #houseList .list-toolbar { flex-wrap: wrap; }
+        #houseList .table-toolbar__search { flex-basis: 100%; }
+    }
+</style>
+
+<main class="admin__main" id="main">
+    <div class="container" id="houseList">
+        <section class="page-header">
+            <div>
+                <ol class="breadcrumb">
+                    <li><span>İlan Yönetimi</span></li>
+                    <li><span aria-current="page">İlanlar</span></li>
+                </ol>
+                <h1 class="page-title">İlanlar <span class="count-pill">@houses.Count</span></h1>
+            </div>
+            <div class="page-actions">
+                <a asp-area="Admin" asp-controller="House" asp-action="HouseCreate" class="btn btn--primary">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus" /></svg>Yeni İlan
+                </a>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="houseListTitle">
+            <div class="card__header">
+                <h2 class="card__title" id="houseListTitle">İlan Listesi</h2>
+            </div>
+
+            @if (houses.Count == 0)
+            {
+                <div class="empty-state house-empty">
+                    <span class="empty-state__icon" aria-hidden="true"><svg class="icon"><use href="#i-layers" /></svg></span>
+                    <p>Henüz ilan eklenmemiş.</p>
+                    <a asp-area="Admin" asp-controller="House" asp-action="HouseCreate" class="btn btn--primary">
+                        İlk İlanı Ekle
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="list-toolbar" role="search">
+                    <div class="table-toolbar__search">
+                        <label for="houseSearch" class="sr-only">İlanlarda ara</label>
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-search" /></svg>
+                        <input type="search" class="input" id="houseSearch"
+                               placeholder="İlan adı veya kayıt ID'si ara" autocomplete="off" />
+                    </div>
+                    <label for="houseSort" class="sr-only">İlanları sırala</label>
+                    <select class="select house-sort" id="houseSort">
+                        <option value="default">Varsayılan sıra</option>
+                        <option value="asc">İlan adı (A–Z)</option>
+                        <option value="desc">İlan adı (Z–A)</option>
+                    </select>
+                    <div class="view-switch" role="group" aria-label="İlan görünümü">
+                        <button type="button" data-house-view="table" aria-pressed="true" aria-label="Tablo görünümü" title="Tablo görünümü">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-menu" /></svg>
+                        </button>
+                        <button type="button" data-house-view="grid" aria-pressed="false" aria-label="Kart görünümü" title="Kart görünümü">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-dashboard" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="list-meta" id="houseListCount" aria-live="polite">@houses.Count ilan gösteriliyor</p>
+
+                <div class="table-wrap" id="houseTable">
+                    <table class="table cat-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">İlan Adı</th>
+                                <th scope="col">Kayıt ID</th>
+                                <th scope="col" class="text-right">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="houseRows">
+                            @foreach (var house in houses)
+                            {
+                                <tr data-house-record data-id="@house.HouseId" data-name="@house.Title">
+                                    <td>
+                                        <div class="category">
+                                            <span class="category__icon tone-city" aria-hidden="true"><svg class="icon"><use href="#i-layers" /></svg></span>
+                                            <span class="category__name">@house.Title</span>
+                                        </div>
+                                    </td>
+                                    <td><code class="slug house-record-id">@house.HouseId</code></td>
+                                    <td class="text-right">
+                                        <div class="row-actions">
+                                            <a asp-area="Admin" asp-controller="House" asp-action="HouseUpdate" asp-route-id="@house.HouseId"
+                                               class="action-btn" aria-label="@house.Title düzenle" title="Düzenle">
+                                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-edit" /></svg>
+                                            </a>
+                                            <button type="button" class="action-btn action-btn--danger" data-house-delete
+                                                    aria-label="@house.Title sil" title="Sil">
+                                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash" /></svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cat-grid" id="houseGrid" hidden>
+                    @foreach (var house in houses)
+                    {
+                        <article class="cat-card" data-house-record data-id="@house.HouseId" data-name="@house.Title">
+                            <div class="cat-card__top">
+                                <span class="cat-card__icon tone-city" aria-hidden="true"><svg class="icon"><use href="#i-layers" /></svg></span>
+                            </div>
+                            <h3 class="cat-card__name" title="@house.Title">@house.Title</h3>
+                            <div class="cat-card__foot">
+                                <code class="slug house-record-id">@house.HouseId</code>
+                                <div class="row-actions">
+                                    <a asp-area="Admin" asp-controller="House" asp-action="HouseUpdate" asp-route-id="@house.HouseId"
+                                       class="action-btn" aria-label="@house.Title düzenle" title="Düzenle">
+                                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-edit" /></svg>
+                                    </a>
+                                    <button type="button" class="action-btn action-btn--danger" data-house-delete
+                                            aria-label="@house.Title sil" title="Sil">
+                                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash" /></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+
+                <p class="house-empty" id="houseNoResults" hidden>Aramana uygun ilan bulunamadı.</p>
+
+                <dialog class="modal modal--sm" id="houseDeleteDialog" aria-labelledby="houseDeleteTitle">
+                    <form asp-area="Admin" asp-controller="House" asp-action="HouseDelete" method="post" class="modal__form">
+                        <input type="hidden" name="id" id="houseDeleteId" />
+                        <div class="modal__header">
+                            <div>
+                                <h2 class="modal__title" id="houseDeleteTitle">İlanı sil</h2>
+                                <p class="modal__subtitle">Bu işlem geri alınamaz.</p>
+                            </div>
+                        </div>
+                        <div class="modal__body">
+                            <p><strong id="houseDeleteName"></strong> ilanını silmek istiyor musun?</p>
+                        </div>
+                        <div class="modal__footer">
+                            <button type="button" class="btn btn--secondary" id="houseCancelDelete" autofocus>Vazgeç</button>
+                            <button type="submit" class="btn btn--danger" id="houseConfirmDelete">İlanı Sil</button>
+                        </div>
+                    </form>
+                </dialog>
+            }
+        </section>
+    </div>
+</main>
+
+<script>
+    (() => {
+        const page = document.getElementById("houseList");
+        const search = page.querySelector("#houseSearch");
+        if (!search) return;
+
+        const table = page.querySelector("#houseTable");
+        const rows = page.querySelector("#houseRows");
+        const grid = page.querySelector("#houseGrid");
+        const sort = page.querySelector("#houseSort");
+        const count = page.querySelector("#houseListCount");
+        const noResults = page.querySelector("#houseNoResults");
+        const switches = [...page.querySelectorAll("[data-house-view]")];
+        const views = [rows, grid].map(container => ({
+            container,
+            items: [...container.querySelectorAll("[data-house-record]")]
+        }));
+        const collator = new Intl.Collator("tr", { sensitivity: "base", numeric: true });
+        const normalize = value => (value || "").toLocaleLowerCase("tr");
+        let currentView = "table";
+
+        function updateList() {
+            const query = normalize(search.value.trim());
+            function filterView({ container, items }) {
+                const sorted = [...items];
+                if (sort.value !== "default") {
+                    const direction = sort.value === "asc" ? 1 : -1;
+                    sorted.sort((a, b) => direction * collator.compare(a.dataset.name, b.dataset.name));
+                }
+
+                let visible = 0;
+                for (const item of sorted) {
+                    const matches = normalize(item.dataset.name).includes(query)
+                        || normalize(item.dataset.id).includes(query);
+                    item.hidden = !matches;
+                    if (matches) visible++;
+                }
+
+                container.append(...sorted);
+                return visible;
+            }
+
+            const [visible] = views.map(filterView);
+            count.textContent = visible + " ilan gösteriliyor";
+            table.hidden = visible === 0 || currentView !== "table";
+            grid.hidden = visible === 0 || currentView !== "grid";
+            noResults.hidden = visible !== 0;
+        }
+
+        search.addEventListener("input", updateList);
+        sort.addEventListener("change", updateList);
+        for (const button of switches) {
+            button.addEventListener("click", () => {
+                currentView = button.dataset.houseView;
+                for (const option of switches) {
+                    option.setAttribute("aria-pressed", String(option === button));
+                }
+                updateList();
+            });
+        }
+
+        const dialog = page.querySelector("#houseDeleteDialog");
+        const deleteId = page.querySelector("#houseDeleteId");
+        const deleteName = page.querySelector("#houseDeleteName");
+        const confirmDelete = page.querySelector("#houseConfirmDelete");
+        page.addEventListener("click", event => {
+            const button = event.target.closest("[data-house-delete]");
+            if (!button) return;
+
+            const item = button.closest("[data-house-record]");
+            deleteId.value = item.dataset.id;
+            deleteName.textContent = item.dataset.name;
+            confirmDelete.disabled = !deleteId.value;
+            dialog.showModal();
+        });
+
+        page.querySelector("#houseCancelDelete").addEventListener("click", () => dialog.close());
+        dialog.querySelector("form").addEventListener("submit", event => {
+            if (!deleteId.value) {
+                event.preventDefault();
+                return;
+            }
+            confirmDelete.disabled = true;
+        });
+
+        updateList();
+    })();
+</script>

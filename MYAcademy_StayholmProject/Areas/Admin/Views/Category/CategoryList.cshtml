@@ -1,4 +1,5 @@
 ﻿@model List<MYAcademy_StayholmProject.Dtos.CategoryDtos.ResultCategoryDto>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{
     ViewData["Title"] = "Kategoriler";
     Layout = "~/Views/AdminLayout/Index.cshtml";
@@ -63,7 +64,7 @@
                         <svg class="icon icon-sm"><use href="#i-download" /></svg>Dışa Aktar
                     </button>
                 }
-                <a asp-action="CreateCategory" class="btn btn--primary">
+                <a asp-area="Admin" asp-controller="Category" asp-action="CategoryCreate" class="btn btn--primary">
                     <svg class="icon icon-sm"><use href="#i-plus" /></svg>Yeni Kategori
                 </a>
             </div>
@@ -108,7 +109,7 @@
                     <span class="empty-state__icon"><svg class="icon"><use href="#i-tag" /></svg></span>
                     <h3>Henüz kategori eklenmemiş</h3>
                     <p>İlk konaklama türünü ekleyin; ev sahipleri ilan oluştururken bu kategorilerden seçim yapacak.</p>
-                    <a asp-action="CreateCategory" class="btn btn--primary" style="margin-top:6px">
+                    <a asp-area="Admin" asp-controller="Category" asp-action="CategoryCreate" class="btn btn--primary" style="margin-top:6px">
                         <svg class="icon icon-sm"><use href="#i-plus" /></svg>İlk Kategoriyi Ekle
                     </a>
                 </div>
@@ -194,7 +195,7 @@
                                     </td>
                                     <td class="text-right">
                                         <div class="row-actions">
-                                            <a asp-action="UpdateCategory" asp-route-id="@c.CategoryID" class="action-btn" aria-label="@c.CategoryName düzenle" title="Düzenle">
+                                            <a asp-area="Admin" asp-controller="Category" asp-action="CategoryUpdate" asp-route-id="@c.CategoryID" class="action-btn" aria-label="@c.CategoryName düzenle" title="Düzenle">
                                                 <svg class="icon icon-sm"><use href="#i-edit" /></svg>
                                             </a>
                                             <button type="button" class="action-btn action-btn--danger" data-delete data-id="@c.CategoryID" data-name="@c.CategoryName" aria-label="@c.CategoryName sil" title="Sil">
@@ -237,7 +238,7 @@
                             <div class="cat-card__foot">
                                 <code class="slug">@(string.IsNullOrWhiteSpace(c.CategoryIcon) ? "—" : c.CategoryIcon)</code>
                                 <div class="row-actions">
-                                    <a asp-action="UpdateCategory" asp-route-id="@c.CategoryID" class="action-btn" aria-label="@c.CategoryName düzenle" title="Düzenle">
+                                    <a asp-area="Admin" asp-controller="Category" asp-action="CategoryUpdate" asp-route-id="@c.CategoryID" class="action-btn" aria-label="@c.CategoryName düzenle" title="Düzenle">
                                         <svg class="icon icon-sm"><use href="#i-edit" /></svg>
                                     </a>
                                     <button type="button" class="action-btn action-btn--danger" data-delete data-id="@c.CategoryID" data-name="@c.CategoryName" aria-label="@c.CategoryName sil" title="Sil">
@@ -254,7 +255,7 @@
 
                 <div class="card__footer">
                     <p class="table-toolbar__meta" style="margin:0">Toplam <b>@total</b> kategori · <b>@activeCount</b> aktif · <b>@passiveCount</b> pasif</p>
-                    <a asp-action="CreateCategory" class="btn btn--secondary btn--sm">
+                    <a asp-area="Admin" asp-controller="Category" asp-action="CategoryCreate" class="btn btn--secondary btn--sm">
                         <svg class="icon icon-sm"><use href="#i-plus" /></svg>Kategori Ekle
                     </a>
                 </div>
@@ -266,7 +267,7 @@
 
 <!-- Silme onayı -->
 <dialog class="modal modal--sm" id="deleteModal" aria-labelledby="deleteTitle">
-    <form asp-action="DeleteCategory" method="post" class="modal__form">
+    <form asp-area="Admin" asp-controller="Category" asp-action="CategoryDelete" method="post" class="modal__form">
         <input type="hidden" name="id" id="deleteId" />
         <div class="modal__header">
             <div>

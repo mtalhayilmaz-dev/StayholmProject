@@ -10,5 +10,8 @@
         public int Rating { get; set; }
         public DateTime CreatedDate { get; set; }
         public string Status { get; set; }
+        public string UserFullName { get; set; }
+        public string HouseTitle { get; set; }
+        public string? UserImageUrl { get; set; }
     }
 }

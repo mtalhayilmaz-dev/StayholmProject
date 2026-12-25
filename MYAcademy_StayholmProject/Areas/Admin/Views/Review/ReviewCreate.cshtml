@@ -1,0 +1,139 @@
+﻿@model MYAcademy_StayholmProject.Dtos.ReviewDtos.CreateReviewDto
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Yeni Yorum";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+@await Component.InvokeAsync("_CategoryListStyleComponentPartial")
+
+<style>
+    #reviewCreate .review-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: 20px; align-items: start; }
+    #reviewCreate .review-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 22px; }
+    #reviewCreate .review-full { grid-column: 1 / -1; }
+    #reviewCreate .review-label { display: block; margin-bottom: 6px; font-weight: 650; }
+    #reviewCreate .input, #reviewCreate .select { width: 100%; }
+    #reviewCreate textarea { resize: vertical; }
+    #reviewCreate .review-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    #reviewCreate .review-preview { padding: 18px 22px 22px; overflow-wrap: anywhere; }
+    #reviewCreate .review-preview p { margin: 0; }
+    #reviewCreate .review-preview .review-preview-details { color: var(--c-muted, #526781); font-size: .9rem; margin-block: 4px 12px; }
+    #reviewCreate .review-preview .review-preview-text { padding: 12px; background: #f6f8fb; border-radius: 9px; white-space: pre-wrap; }
+    #reviewCreate .validation-summary-valid { display: none; }
+    #reviewCreate .validation-summary-errors { margin: 14px 22px 0; }
+    #reviewCreate .field-validation-error, #reviewCreate .validation-summary-errors { color: #a4262f; }
+
+    @@media (max-width: 800px) {
+        #reviewCreate .review-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @@media (max-width: 520px) {
+        #reviewCreate .review-fields { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    }
+</style>
+
+<main class="admin__main" id="main">
+    <div class="container" id="reviewCreate">
+        <section class="page-header">
+            <div>
+                <ol class="breadcrumb">
+                    <li><a asp-area="Admin" asp-controller="Review" asp-action="ReviewList">Yorumlar</a></li>
+                    <li><span aria-current="page">Yeni Yorum</span></li>
+                </ol>
+                <h1 class="page-title">Yeni Yorum</h1>
+            </div>
+            <div class="page-actions">
+                <a asp-area="Admin" asp-controller="Review" asp-action="ReviewList" class="btn btn--secondary">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left" /></svg>Listeye Dön
+                </a>
+            </div>
+        </section>
+
+        <div class="review-grid">
+            <form asp-area="Admin" asp-controller="Review" asp-action="ReviewCreate"
+                  method="post" class="card" id="reviewCreateForm" aria-labelledby="reviewFormTitle">
+                <div class="card__header">
+                    <h2 class="card__title" id="reviewFormTitle">Yorum Bilgileri</h2>
+                </div>
+                <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+                <div class="review-fields">
+                    <div>
+                        <label asp-for="AppUserId" class="review-label">Kullanıcı</label>
+                        <select asp-for="AppUserId" asp-items="ViewBag.users" class="select" required>
+                            <option value="">Kullanıcı seçin</option>
+                        </select>
+                        <span asp-validation-for="AppUserId"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="HouseId" class="review-label">Konaklama</label>
+                        <select asp-for="HouseId" asp-items="ViewBag.houses" class="select" required>
+                            <option value="">İlan seçin</option>
+                        </select>
+                        <span asp-validation-for="HouseId"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Rating" class="review-label">Puan (1–5)</label>
+                        <input asp-for="Rating" type="number" min="1" max="5" step="1" class="input" required />
+                        <span asp-validation-for="Rating"></span>
+                    </div>
+
+                    <div class="review-full">
+                        <label asp-for="Comment" class="review-label">Yorum</label>
+                        <textarea asp-for="Comment" class="input" rows="5" required></textarea>
+                        <span asp-validation-for="Comment"></span>
+                    </div>
+                </div>
+
+                <div class="card__footer review-actions">
+                    <a asp-area="Admin" asp-controller="Review" asp-action="ReviewList" class="btn btn--secondary">Vazgeç</a>
+                    <button type="submit" class="btn btn--primary">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-check" /></svg>Yorumu Kaydet
+                    </button>
+                </div>
+            </form>
+
+            <aside class="card" aria-labelledby="reviewPreviewTitle">
+                <div class="card__header"><h2 class="card__title" id="reviewPreviewTitle">Canlı Önizleme</h2></div>
+                <div class="review-preview">
+                    <p><strong id="previewReviewUser">Kullanıcı seçilmedi</strong></p>
+                    <p class="review-preview-details">
+                        <span id="previewReviewHouse">İlan seçilmedi</span>
+                        <span aria-hidden="true"> · </span>
+                        <span id="previewReviewRating">Puan girilmedi</span>
+                    </p>
+                    <p id="previewReviewComment" class="review-preview-text">Yorum yazıldığında burada görünür.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<script>
+    (() => {
+        const form = document.getElementById("reviewCreateForm");
+        const user = form.querySelector("#AppUserId");
+        const house = form.querySelector("#HouseId");
+        const rating = form.querySelector("#Rating");
+        const comment = form.querySelector("#Comment");
+
+        const previewUser = document.getElementById("previewReviewUser");
+        const previewHouse = document.getElementById("previewReviewHouse");
+        const previewRating = document.getElementById("previewReviewRating");
+        const previewComment = document.getElementById("previewReviewComment");
+
+        function updatePreview() {
+            previewUser.textContent = user.value ? user.selectedOptions[0].textContent : "Kullanıcı seçilmedi";
+            previewHouse.textContent = house.value ? house.selectedOptions[0].textContent : "İlan seçilmedi";
+            previewRating.textContent = rating.value && rating.validity.valid ? rating.value + " / 5" : "1–5 arası puan gir";
+            previewComment.textContent = comment.value.trim() || "Yorum yazıldığında burada görünür.";
+        }
+
+        form.addEventListener("input", updatePreview);
+        form.addEventListener("change", updatePreview);
+        updatePreview();
+    })();
+</script>
